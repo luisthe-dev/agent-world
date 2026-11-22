@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "timezone": "",
+  "enabled_agents": [],
+  "preferred_agents": {},
+  "writing_preferences": "",
+  "skills": ["performance-aware-coding", "untangle-codebase", "review-and-refine", "brand-domain-research"]
+}
