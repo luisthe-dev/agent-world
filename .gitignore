@@ -5,7 +5,8 @@
 !/AGENTS.md
 !/CLAUDE.md
 !/PROJECT_INDEX.md
-!/*_agent_md.md
+!/agents/
+!/agents/*_agent_md.md
 !/references/
 !/references/**
 !/scripts/
@@ -14,12 +15,11 @@
 !/templates/**
 !/config/
 !/config/**
-!/docs/
-!/docs/**
 !/agents-skills/
 !/agents-skills/**
 # Local/private content remains excluded even inside an allowed source tree.
 /profile/
+/docs/
 **/.git/
 **/__pycache__/
 *.py[cod]

@@ -1,6 +1,6 @@
 # Next.js Reference: Multi-Persona App Router Hierarchy, Data Tables, Notifications, SEO/GEO & QA
 
-> **Context Pointer Target:** Loaded by [`nextjs_agent_md.md`](../../nextjs_agent_md.md) when scaffolding multi-persona routes, building dashboards and data tables, wiring real-time notifications, implementing SEO/GEO metadata, or writing Vitest/Playwright tests.
+> **Context Pointer Target:** Loaded by [`nextjs_agent_md.md`](../../agents/nextjs_agent_md.md) when scaffolding multi-persona routes, building dashboards and data tables, wiring real-time notifications, implementing SEO/GEO metadata, or writing Vitest/Playwright tests.
 > **Live Best-Practice Rule:** Always consult official Next.js App Router documentation (`https://nextjs.org/docs`) and React docs (`https://react.dev`) for current API signatures (including asynchronous `params` and `searchParams` Promises in Next.js).
 
 ---

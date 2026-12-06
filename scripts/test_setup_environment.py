@@ -16,7 +16,8 @@ class SetupTests(unittest.TestCase):
         self.root = self.base / 'library'
         self.root.mkdir()
         shutil.copytree(ROOT / 'templates', self.root / 'templates')
-        (self.root / 'example_agent_md.md').write_text('# Example')
+        (self.root / 'agents').mkdir()
+        (self.root / 'agents/example_agent_md.md').write_text('# Example')
         self.source = self.root / 'agents-skills/skills/example-skill'
         self.source.mkdir(parents=True)
         (self.source / 'SKILL.md').write_text('---\nname: example-skill\ndescription: Example\n---\n')

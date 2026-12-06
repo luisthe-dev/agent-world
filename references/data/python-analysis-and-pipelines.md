@@ -35,7 +35,7 @@ Use point-in-time membership and information availability. Account for corporate
 
 Use chronological validation or walk-forward evaluation and prevent leakage from overlapping labels/windows. Record universe selection and all material parameter trials. Model spread, fees, slippage, liquidity/participation, borrow/funding, contract roll/expiry, partial fills, and rejected orders as applicable. If a bar touches both stop and target and their sequence is unknown, use a documented conservative rule or finer data.
 
-Report net returns and expectancy, sample/trade counts, drawdown, exposure, turnover, relevant baselines, parameter/cost sensitivity, and uncertainty. Document the return series, calendar, risk-free assumption, and annualization convention for risk-adjusted metrics. Separate historical simulation, paper results, and live evidence. Hand the reproducible dataset/code/configuration and limitations to the [Day Trader](../../day_trader_agent_md.md), who owns trading-risk interpretation and action.
+Report net returns and expectancy, sample/trade counts, drawdown, exposure, turnover, relevant baselines, parameter/cost sensitivity, and uncertainty. Document the return series, calendar, risk-free assumption, and annualization convention for risk-adjusted metrics. Separate historical simulation, paper results, and live evidence. Hand the reproducible dataset/code/configuration and limitations to the [Day Trader](../../agents/day_trader_agent_md.md), who owns trading-risk interpretation and action.
 
 ## Verification and delivery
 

@@ -1,6 +1,6 @@
 # Sales Reference: MEDDPICC Qualification
 
-Load this reference before Tier 1/2 deal qualification, discovery planning, authoring qualification matrices, or running deal audits under the [Sales & Business Development specification](../../sales_business_dev_agent_md.md).
+Load this reference before Tier 1/2 deal qualification, discovery planning, authoring qualification matrices, or running deal audits under the [Sales & Business Development specification](../../agents/sales_business_dev_agent_md.md).
 
 ## Eight qualification criteria
 

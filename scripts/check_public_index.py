@@ -7,7 +7,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_FILES = {'AGENTS.md', 'CLAUDE.md', 'PROJECT_INDEX.md', 'README.md', '.gitignore'}
-PUBLIC_DIRS = {'references', 'templates', 'scripts', 'docs', 'agents-skills', 'config'}
+PUBLIC_DIRS = {'references', 'templates', 'scripts', 'agents-skills', 'config'}
 
 
 def public_path(name):
@@ -18,7 +18,8 @@ def public_path(name):
         return False
     if path.name.startswith('.env') or path.suffix in {'.pem', '.key', '.pyc', '.pyo'}:
         return False
-    return name in PUBLIC_FILES or (len(path.parts) == 1 and name.endswith('_agent_md.md')) or path.parts[0] in PUBLIC_DIRS
+    is_master_spec = path.parent == PurePosixPath('agents') and path.name.endswith('_agent_md.md')
+    return name in PUBLIC_FILES or is_master_spec or path.parts[0] in PUBLIC_DIRS
 
 
 def git(root, *args, input=None):

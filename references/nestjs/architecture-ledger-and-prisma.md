@@ -1,6 +1,6 @@
 # NestJS Reference: 5-Tier Clean Architecture, Prisma, 3-Bucket Double-Entry Ledger & Multi-Guard Auth
 
-> **Context Pointer Target:** Loaded by [`nestjs_agent_md.md`](../../nestjs_agent_md.md) when designing module layers (Requests/DTOs, Controllers, Services, Repositories, Resources), Prisma schemas, 3-bucket financial ledgers, state machines, multi-persona guards, or third-party integrations.
+> **Context Pointer Target:** Loaded by [`nestjs_agent_md.md`](../../agents/nestjs_agent_md.md) when designing module layers (Requests/DTOs, Controllers, Services, Repositories, Resources), Prisma schemas, 3-bucket financial ledgers, state machines, multi-persona guards, or third-party integrations.
 > **Live Best-Practice Rule:** Consult official NestJS documentation (`https://docs.nestjs.com`), Prisma documentation (`https://www.prisma.io/docs`), for the latest patterns. Consult specialized workspace skills on-demand only when tackling edge cases.
 
 ---

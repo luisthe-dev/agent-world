@@ -1,6 +1,6 @@
 # Shared Reference: Admin Desks, Universal Settings, Notification Rules & Support Ticketing
 
-> **Context Pointer Target:** Single Source of Truth loaded by [`laravel_agent_md.md`](../../laravel_agent_md.md), [`nestjs_agent_md.md`](../../nestjs_agent_md.md), [`nextjs_agent_md.md`](../../nextjs_agent_md.md), and [`product_project_manager_agent_md.md`](../../product_project_manager_agent_md.md).
+> **Context Pointer Target:** Single Source of Truth loaded by [`laravel_agent_md.md`](../../agents/laravel_agent_md.md), [`nestjs_agent_md.md`](../../agents/nestjs_agent_md.md), [`nextjs_agent_md.md`](../../agents/nextjs_agent_md.md), and [`product_project_manager_agent_md.md`](../../agents/product_project_manager_agent_md.md).
 
 ---
 

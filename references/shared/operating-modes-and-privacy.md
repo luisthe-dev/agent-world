@@ -1,6 +1,6 @@
 # Shared Reference: Operating Modes, Full-Spectrum Regulatory Compliance & Dual MVP Delivery
 
-> **Context Pointer Target:** Loaded by [`laravel_agent_md.md`](../../laravel_agent_md.md), [`nestjs_agent_md.md`](../../nestjs_agent_md.md), [`nextjs_agent_md.md`](../../nextjs_agent_md.md), [`legal_regulatory_agent_md.md`](../../legal_regulatory_agent_md.md), and [`product_project_manager_agent_md.md`](../../product_project_manager_agent_md.md).
+> **Context Pointer Target:** Loaded by [`laravel_agent_md.md`](../../agents/laravel_agent_md.md), [`nestjs_agent_md.md`](../../agents/nestjs_agent_md.md), [`nextjs_agent_md.md`](../../agents/nextjs_agent_md.md), [`legal_regulatory_agent_md.md`](../../agents/legal_regulatory_agent_md.md), and [`product_project_manager_agent_md.md`](../../agents/product_project_manager_agent_md.md).
 
 ---
 

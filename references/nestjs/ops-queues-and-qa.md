@@ -1,6 +1,6 @@
 # NestJS Reference: Centralized Notification Dispatcher, BullMQ Queues, Scheduled Jobs, Docker & QA
 
-> **Context Pointer Target:** Loaded by [`nestjs_agent_md.md`](../../nestjs_agent_md.md) when configuring notifications, emails, Redis caching, BullMQ workers, `@nestjs/schedule` cron jobs, security middleware, Docker containers, or Jest/Supertest suites.
+> **Context Pointer Target:** Loaded by [`nestjs_agent_md.md`](../../agents/nestjs_agent_md.md) when configuring notifications, emails, Redis caching, BullMQ workers, `@nestjs/schedule` cron jobs, security middleware, Docker containers, or Jest/Supertest suites.
 > **Live Best-Practice Rule:** Consult official NestJS (`https://docs.nestjs.com/techniques/queues`, `https://docs.nestjs.com/techniques/task-scheduling`), BullMQ (`https://docs.bullmq.io`), for up-to-date syntax.
 
 ---

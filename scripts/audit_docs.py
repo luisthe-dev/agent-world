@@ -113,8 +113,9 @@ def run_audit() -> list[str]:
     # Only reusable source belongs in this audit; private profiles and local
     # runtime reports may contain intentionally machine-specific context.
     markdown_files = [ROOT / name for name in ('AGENTS.md', 'PROJECT_INDEX.md', 'README.md') if (ROOT / name).is_file()]
-    markdown_files.extend(ROOT.glob('*_agent_md.md'))
-    for directory in ('references', 'templates', 'docs', 'agents-skills'):
+    master_specs = set((ROOT / 'agents').glob('*_agent_md.md'))
+    markdown_files.extend(sorted(master_specs))
+    for directory in ('references', 'templates', 'agents-skills'):
         markdown_files.extend(path for path in (ROOT / directory).rglob('*.md') if '.git' not in path.parts and '__pycache__' not in path.parts)
 
     for md in markdown_files:
@@ -128,7 +129,7 @@ def run_audit() -> list[str]:
                     f'{label(md)}:{number}: hardcoded framework/package version; resolve it at implementation time'
                 )
 
-        is_master_spec = md.parent == ROOT and md.name.endswith('_agent_md.md')
+        is_master_spec = md in master_specs
         is_reference = 'references' in md.parts and md.is_relative_to(ROOT)
         if is_master_spec or is_reference:
             for number, line in enumerate(lines, 1):
@@ -176,11 +177,12 @@ def run_audit() -> list[str]:
         if not (ROOT / target).exists():
             errors.append(f'AGENTS.md: missing routing target: {target}')
 
-    for spec in sorted(ROOT.glob('*_agent_md.md')):
-        if spec.name not in route_text:
-            errors.append(f'AGENTS.md: unrouted master specification: {spec.name}')
-        if spec.name not in index_text:
-            errors.append(f'PROJECT_INDEX.md: unindexed master specification: {spec.name}')
+    for spec in sorted(master_specs):
+        target = spec.relative_to(ROOT).as_posix()
+        if f']({target})' not in route_text:
+            errors.append(f'AGENTS.md: unrouted master specification: {target}')
+        if f']({target})' not in index_text:
+            errors.append(f'PROJECT_INDEX.md: unindexed master specification: {target}')
 
     return errors
 

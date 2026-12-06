@@ -1,6 +1,6 @@
 # Laravel Reference: Centralized Notification Dispatcher, Horizon Queues, Scheduled Jobs, Docker & QA
 
-> **Context Pointer Target:** Loaded by [`laravel_agent_md.md`](../../laravel_agent_md.md) when implementing notifications, emails, Redis caching, Laravel Horizon queues, scheduled reconciliation/retention commands, Docker containers, or Pest/PHPStan test suites.
+> **Context Pointer Target:** Loaded by [`laravel_agent_md.md`](../../agents/laravel_agent_md.md) when implementing notifications, emails, Redis caching, Laravel Horizon queues, scheduled reconciliation/retention commands, Docker containers, or Pest/PHPStan test suites.
 > **Live Best-Practice Rule:** Consult official Laravel documentation (`https://laravel.com/docs/horizon`, `https://laravel.com/docs/notifications`, `https://laravel.com/docs/scheduling`) for up-to-date patterns.
 
 ---

@@ -4,28 +4,15 @@ Bundled cross-project skills for Codex, Claude Code, and Antigravity. This direc
 
 ## Install or refresh
 
-From the repository root, run the installer for the agents you use:
+From the repository root, preview and install the skills selected in your local preferences:
 
 ```sh
-python3 scripts/install_skills.py                         # Codex (default)
-python3 scripts/install_skills.py --target claude         # Claude Code
-python3 scripts/install_skills.py --target antigravity    # Antigravity
-python3 scripts/install_skills.py --target all            # all three
+python3 scripts/setup_environment.py skills --target codex --dry-run
+python3 scripts/setup_environment.py skills --target codex
+python3 scripts/setup_environment.py skills --target claude --skill performance-aware-coding
 ```
 
-`--target` can be repeated. Each target installs to its global skills directory:
-
-| Target | Default destination | Override |
-| --- | --- | --- |
-| `codex` | `${CODEX_HOME:-$HOME/.codex}/skills` | `CODEX_SKILLS_DIR` |
-| `claude` | `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills` | `CLAUDE_SKILLS_DIR` |
-| `antigravity` | `$HOME/.gemini/config/skills` | `ANTIGRAVITY_SKILLS_DIR` |
-
-Older standalone Antigravity IDE builds read `~/.gemini/antigravity/skills`; set `ANTIGRAVITY_SKILLS_DIR` to that path if yours does not pick up skills from the default.
-
-Rerun the installer after cloning, pulling, or editing skills. It replaces only same-named skill folders; deleting a source skill doesn't uninstall its copies. Target directories must be distinct from each other and the source `skills/` directory. Validation happens before copying but may leave empty destination folders. Only Codex installs include `agents/openai.yaml`.
-
-All three agents load a skill automatically when a request matches its description. You can also invoke one directly: `$skill-name` in Codex, `/skill-name` in Claude Code, or by naming the skill in an Antigravity prompt.
+Use repeatable `--skill` flags for an explicit selection or `--all` for the complete bundle. Existing installations require `--replace` to refresh. See the [installation guide](../README.md#install-skills) for supported targets and destination overrides. Hosts control automatic and explicit discovery.
 
 ## Export a transcript
 
@@ -41,7 +28,7 @@ Exports can contain sensitive user/tool text. `--redact-file` accepts one litera
 
 ## Bundled skills
 
-These skills are maintained in this repository and installed by the script above.
+These skills are maintained in this repository and available through the setup CLI.
 
 | Skill | Useful for |
 | --- | --- |
@@ -53,6 +40,35 @@ These skills are maintained in this repository and installed by the script above
 | [economic-calendar-fetcher](skills/economic-calendar-fetcher/SKILL.md) | Verified macro-event schedules, timezone/revision handling and bounded event preparation; locally adapted instruction-only skill. |
 | [market-news-analyst](skills/market-news-analyst/SKILL.md) | Source-verified catalyst tracking, headline deduplication and timestamped market-reaction research; locally adapted instruction-only skill. |
 | [market-environment-analysis](skills/market-environment-analysis/SKILL.md) | Watchlist regime/session/cost context and cross-asset evidence; locally adapted instruction-only skill. |
+| [position-sizing-and-risk-engine](skills/position-sizing-and-risk-engine/SKILL.md) | Exact-Decimal Exness CFD lot sizing, margin/stop-out checks, currency-factor correlation heat, fractional Kelly caps, and drawdown throttling (`scripts/size_trade.py`). |
+| [backtesting-and-walkforward](skills/backtesting-and-walkforward/SKILL.md) | Point-in-time backtest qualification, purged/embargoed walk-forward splits, Deflated Sharpe Ratio (DSR), and cost-stress checks (`scripts/validate_backtest.py`). |
+| [trade-journal-and-execution-audit](skills/trade-journal-and-execution-audit/SKILL.md) | Trade journal slippage, MAE/MFE efficiency, setup/regime/session attribution, tilt detection, and broker-statement reconciliation (`scripts/audit_journal.py`). |
+| [live-monitoring-and-drift-guard](skills/live-monitoring-and-drift-guard/SKILL.md) | CUSUM/Page-Hinkley expectancy drift, slippage expansion, consecutive-loss/drawdown circuit breakers, and unknown-order recovery (`scripts/check_drift.py`). |
+| [broker-data-quality-and-session-replay](skills/broker-data-quality-and-session-replay/SKILL.md) | Replay a bounded capture through the existing setup and sizing rules and report data-quality stand-asides. |
+| [shadow-session-review](skills/shadow-session-review/SKILL.md) | Capture original decisions before outcomes and compare every recorded decision with the offline replay. |
+| [forecast-journal-and-calibration](skills/forecast-journal-and-calibration/SKILL.md) | Validate versioned forecasts and outcomes, compare matched probability scores, and report calibration and exclusions. |
+| [sportsbook-odds-and-settlement](skills/sportsbook-odds-and-settlement/SKILL.md) | Verify synchronized open quotes, normalize odds, and model hypothetical settlement returns. |
+| [event-contract-resolution-and-pricing](skills/event-contract-resolution-and-pricing/SKILL.md) | Compare rule snapshots, track settlement history, and price paper buys from displayed asks and evidenced fees. |
+| [experiment-registry-and-baseline-comparison](skills/experiment-registry-and-baseline-comparison/SKILL.md) | Preserve all trials and compare incremental net R on the same held-out folds and frozen cost model. |
+| [intraday-setup-playbooks](skills/intraday-setup-playbooks/SKILL.md) | Regime-compatible intraday setup qualification, spread-to-ATR friction checks, macro blackout gating, and R:R validation (`scripts/qualify_setup.py`). |
+| [source-grounded-explainer](skills/source-grounded-explainer/SKILL.md) | Source summaries/synthesis, project walkthroughs, adaptive teaching/practice, and source-mapped video briefs with conditional learning/source guides. |
+| [video-production](skills/video-production/SKILL.md) | End-to-end videos with conditional story/direction and audio/edit/delivery guides, localization, job management, render QA, and revisions. |
+| [founder-board](skills/founder-board/SKILL.md) | Three framework lenses for a business-model stress test. |
+| [founder-competitors](skills/founder-competitors/SKILL.md) | Source-linked competitors, substitutes, positioning and customer complaints. |
+| [founder-consumer](skills/founder-consumer/SKILL.md) | Simulated buyer personas and panel bookkeeping; not real demand evidence. |
+| [founder-pricing](skills/founder-pricing/SKILL.md) | Exploratory price-sensitivity analysis and pricing experiments. |
+| [founder-offer](skills/founder-offer/SKILL.md) | Deliverable offer design and objection handling. |
+| [founder-cfo](skills/founder-cfo/SKILL.md) | Projected unit economics, break-even, cash needs and scenarios. |
+| [founder-marketing](skills/founder-marketing/SKILL.md) | Founder positioning, channels and launch campaigns. |
+| [founder-brand](skills/founder-brand/SKILL.md) | Brand promise/voice, naming and visual briefs. |
+| [founder-ops](skills/founder-ops/SKILL.md) | Operating routines, suppliers, staffing and dependencies. |
+| [founder-launch](skills/founder-launch/SKILL.md) | Real-world validation experiments and launch run sheets. |
+| [founder-plan](skills/founder-plan/SKILL.md) | Supported business-plan compilation; requires sibling founder-cfo. |
+| [chief-of-staff](skills/chief-of-staff/SKILL.md) | Explicit long-running goal/subagent coordination with scoped wiki and capability boundaries. |
+| [anatomy](skills/anatomy/SKILL.md) | Crafted interactive isometric technical figures with example geometry, SVG/WebGL helpers and browser checks. |
+| [teach](skills/teach/SKILL.md) | Explicit ongoing learning workspace, mission, reusable lessons and learning records. |
+| [marketing-psychology](skills/marketing-psychology/SKILL.md) | Ethical, testable buyer-behavior and persuasion hypotheses. |
+| [last30days](skills/last30days/SKILL.md) | Recent-topic research engine with conditional providers, runtime checks, source coverage and citations. |
 
 ## Add a skill
 

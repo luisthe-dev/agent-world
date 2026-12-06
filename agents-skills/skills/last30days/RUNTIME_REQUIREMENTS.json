@@ -1,0 +1,6 @@
+{
+  "python": ">=3.12",
+  "node": "required for optional Node-based source helpers",
+  "providers": "optional; inspect task-time runtime reference and chosen source contract",
+  "source_commit": "64b1f006f800640022ce07f51de5ce56aad34b76"
+}

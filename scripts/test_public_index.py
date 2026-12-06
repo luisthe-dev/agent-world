@@ -28,6 +28,12 @@ class PublicIndexTests(unittest.TestCase):
     def test_clean_public_index_passes(self):
         self.assertEqual(check_index(self.root), [])
 
+    def test_agent_specs_are_allowed_and_local_notes_are_excluded(self):
+        self.assertTrue(public_path('agents/example_agent_md.md'))
+        self.assertFalse(public_path('agents/review.md'))
+        self.assertFalse(public_path('example_agent_md.md'))
+        self.assertFalse(public_path('docs/review.md'))
+
     def test_force_staged_profile_is_rejected(self):
         private = self.root / 'profile'
         private.mkdir()

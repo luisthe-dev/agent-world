@@ -18,6 +18,10 @@ Use exact decimal arithmetic or scaled integer ticks for prices, multipliers, FX
 
 Use instrument-specific valuation for nonlinear or inverse contracts. A stop price is a planning assumption, not a guaranteed fill: separately describe gap, halt, liquidity, assignment/liquidation, and margin scenarios as applicable. Reject a size that violates any binding constraint. Recheck open orders and correlated exposures before adding risk.
 
+### Currency-factor correlation & drawdown throttling
+
+Before sizing a new Exness FX, metals, or crypto CFD trade, decompose open and proposed positions into net directional risk per underlying factor (`USD`, `EUR`, `GBP`, `JPY`, `XAU`, `BTC`, `US_EQUITY`). Do not allow correlated instruments (e.g., long `EURUSD` + long `GBPUSD` + long `XAUUSD`) to silently stack short-`USD` exposure above the accepted factor cap (default `<= 2x` single-trade risk per factor unless explicitly overridden). Apply deterministic drawdown throttling as session or rolling drawdown deepens, and compute final lot sizes, margin utilization, and gap stress with [position-sizing-and-risk-engine](../../agents-skills/skills/position-sizing-and-risk-engine/SKILL.md). Use [intraday-setup-playbooks](../../agents-skills/skills/intraday-setup-playbooks/SKILL.md) to gate setup geometry, spread/ATR friction, and event blackouts before sizing, and [templates/trading/README.md](../../templates/trading/README.md) for structured briefs, trade cards, and session audits.
+
 ## Trade card
 
 | Field | Required content |
@@ -32,7 +36,9 @@ Use instrument-specific valuation for nonlinear or inverse contracts. A stop pri
 
 ## Research collaboration
 
-Send the [Data Specialist](../../data_specialist_agent_md.md) the hypothesis, point-in-time universe, bar/tick resolution, session/calendar, signal availability time, entry/exit mechanics, costs, constraints, and intended acceptance metrics. Request chronological out-of-sample evidence, sensitivity checks, sample counts, net expectancy, drawdown, turnover, and execution assumptions. Compare results across relevant regimes and report uncertainty. Paper execution provides additional evidence about operational behavior; report it separately from historical and live results.
+For systematic strategy design, Markov assumptions or regime-based setups, involve the [Quant Trader](../../agents/quant_trader_agent_md.md) and apply the [Markov model contract](markov-models-and-quant-validation.md). Require point-in-time state estimates, transition support and uncertainty, out-of-sample calibration and net economic evidence. State probabilities inform a conditional setup only through a qualified action/risk rule.
+
+Send the [Data Specialist](../../agents/data_specialist_agent_md.md) the hypothesis, point-in-time universe, bar/tick resolution, session/calendar, signal availability time, entry/exit mechanics, costs, constraints, and intended acceptance metrics. Request chronological out-of-sample evidence, sensitivity checks, sample counts, net expectancy, drawdown, turnover, and execution assumptions. Compare results across relevant regimes and report uncertainty. Paper execution provides additional evidence about operational behavior; report it separately from historical and live results.
 
 ## Authorized execution and review
 

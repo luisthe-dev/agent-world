@@ -2,11 +2,19 @@
 
 Portable master agent instructions, domain references, private goal scaffolding, and selectively installed skills for Codex, Claude Code, and Antigravity.
 
+## Repository layout
+
+- [AGENTS.md](AGENTS.md) is the workspace entry point for task routing and shared rules.
+- [Project index](PROJECT_INDEX.md#master-specifications) lists the role specifications in [agents/](agents/).
+- [references/](references/) contains the playbooks loaded by each role.
+- [agents-skills/](agents-skills/) contains bundled skills and installation guidance.
+- [templates/](templates/) contains reusable scaffolding. [scripts/](scripts/) contains setup, validation, and offline tools.
+
 ## New environment
 
 Requires Git and Python 3.10+; timezone validation during interactive setup also requires the system timezone database. The setup and checks use the Python standard library.
 
-This repository is private. Authenticate with a GitHub account that has repository access before cloning. With GitHub CLI, run `gh auth login`, then `gh auth setup-git` to configure HTTPS Git authentication. If multiple accounts are signed in, use `gh auth switch --user YOUR_GITHUB_ACCOUNT` to select the account with access. SSH cloning is also supported when that account's SSH key is configured.
+Agent World is public and can be cloned over HTTPS without a GitHub account.
 
 ```sh
 git clone https://github.com/luisthe-dev/agent-world.git
@@ -42,13 +50,13 @@ python3 scripts/setup_environment.py prefer planning product_project_manager
 python3 scripts/setup_environment.py select all
 ```
 
-Agent IDs are filenames without `_agent_md.md`. An empty enabled list uses automatic routing across the catalog. Edit local JSON for timezone, writing preferences, selected skills, and preferred task/domain routes; edit the local override Markdown for individual role tweaks. The routing contract loads these preferences before selecting a role. Host-supplied model choice, permissions, and tools stay under the host's control.
+Agent IDs are the filenames in `agents/` with the `_agent_md.md` suffix removed. An empty enabled list uses automatic routing across the catalog. Edit local JSON for timezone, writing preferences, selected skills, and preferred task/domain routes. Edit the local override Markdown for individual role tweaks. The routing contract loads these preferences before selecting a role. Host-supplied model choice, permissions, and tools stay under the host's control.
 
 Private profiles do not travel through Git. Back up and transfer `profile/` through your own private storage, then rerun setup to create any missing files. Secrets belong in the host's secret mechanism. Local broker runtimes and existing archives remain on the originating machine.
 
 ## Install skills
 
-Eight maintained skills are bundled, including the currently routed trading/news skills. No submodule or global skill catalog is needed for task-based loading. Source changes belong under `agents-skills/skills/`; keep upstream license attribution.
+Run `python3 scripts/setup_environment.py list` to see the bundled skills. Task-based loading works directly from `agents-skills/skills/`, which is also where source changes and upstream license attribution belong.
 
 ```sh
 python3 scripts/setup_environment.py skills --target codex --dry-run
@@ -60,9 +68,71 @@ python3 scripts/setup_environment.py skills --target agents --all
 
 The default selection comes from local preferences (four general skills in a fresh profile). Use repeatable `--skill` flags or `--all` to select explicitly. Defaults install to `~/.codex/skills`, `~/.claude/skills`, `~/.gemini/config/skills`, or `~/.agents/skills`; `CODEX_HOME` and `CLAUDE_CONFIG_DIR` are respected. Use `--dest /chosen/skills` for another directory. Existing skills are protected; `--replace` explicitly refreshes same-named destinations after you review local edits. Restart or reload your agent host if it caches installed skills.
 
+## Founder toolkit
+
+The eleven [founder skills](references/founder/skill-routing.md) are bundled with their upstream MIT license and pinned provenance. Relevant strategy, Product/PM, Growth, Sales, Copywriting, Graphics, Content, Coach, and Data roles load only the workflow needed for the active task.
+
+```sh
+python3 scripts/setup_environment.py skills --target codex --skill founder-board
+python3 scripts/setup_environment.py skills --target codex --skill founder-plan --skill founder-cfo
+python3 scripts/setup_environment.py skills --target codex --all
+```
+
+`founder-plan` imports a sibling helper from `founder-cfo`, so install both when selecting the compiler. Existing installations stay protected unless you explicitly choose `--replace`. The installed skills are available on the next turn; reload/restart your host if it caches skill discovery.
+
+Board lenses and buyer panels are simulations; financial outputs are conditional projections. The upstream financial helpers use floating-point calculations and dollar-formatted reports, so preserve currency/assumptions and verify material decisions independently with exact, currency-correct arithmetic. They do not replace production ledger rules, real customer validation, or specialist approval. Keep filled `founder/` artifacts in the actual venture workspace outside this instruction library.
+
+## Additional coordination, visual, teaching and research skills
+
+The [additional skill route](references/shared/additional-skill-routing.md) maps `chief-of-staff`, `anatomy`, `teach`, `marketing-psychology`, and `last30days` to the relevant agents. Chief of Staff and Teach retain their upstream explicit-invocation policy; the other skills load only for matching tasks.
+
+```sh
+python3 scripts/setup_environment.py skills --target codex --skill chief-of-staff --skill anatomy --skill teach --skill marketing-psychology --skill last30days
+```
+
+Anatomy includes its local examples/runtime helpers; Last30Days includes its engine and conditional references. Check each package's `RUNTIME_REQUIREMENTS.json` and skill instructions before execution. Installation does not install browser/provider dependencies, authorize external publication, configure credentials, create a course/wiki, or start background research. Upstream revision, license, original metadata and local adaptations are documented per skill. Existing shared/global skill copies are preserved; the requested Codex installations use the reviewed bundled versions.
+
+## Teacher and video workflows
+
+Use `teacher_explainer` for questions, project walkthroughs, document summaries, and learning material. Use `video_creator` for explanatory, product/platform, promotional, documentary, social, and creative videos. The teacher supplies the learning/source map; the video creator owns script adaptation, visuals, narration, editing, captions, rendering, and playback QA. Copywriting, Graphics, and Content contribute their relevant expertise.
+
+```sh
+python3 scripts/setup_environment.py select teacher_explainer video_creator copywriting_positioning graphics_designer content_creator
+python3 scripts/setup_environment.py prefer explanations teacher_explainer
+python3 scripts/setup_environment.py prefer video video_creator
+python3 scripts/setup_environment.py skills --target codex --skill source-grounded-explainer --skill video-production
+```
+
+`select` replaces the enabled-role list; include other roles you want, or use `select all`. Existing explicit selections stay unchanged when new roles are added. Example requests: “Summarize this project for a new teammate,” “Explain this document to a beginner,” “Turn this design document into a narrated explainer,” or “Create a product walkthrough/social clip from these assets.”
+
+Both agents can grill you or ask focused questions to confirm understanding. Ask “Grill me before you start” for a discovery round, or let them clarify material ambiguity automatically. They reuse prior answers, ask up to three focused questions per round, reflect back decisions, and stop when the brief is clear or you ask them to proceed. The Teacher can also use a short teach-back/application question to check learning when appropriate.
+
+Expanded workflows load detail only when needed:
+
+| Teacher / Explainer | Video Creator |
+| --- | --- |
+| Long-document and cross-source synthesis, conflicts and version coverage | Story treatments, scene/shot design, generated-shot prompts and visual continuity |
+| Adaptive tutoring, lessons/curricula, worked examples and misconception correction | Narration/dialogue, sound, editing and actual-duration timing |
+| Requested study plans, practice, feedback and assessment rubrics | Captions, subtitles/dubbing, localization and aspect variants |
+| Project/change walkthroughs and source-mapped learning handoffs | Multi-service job/budget tracking, render QA and revision impact |
+
+For a larger task, start from the [teaching brief](templates/workflows/teaching-brief.md) or [video production brief](templates/workflows/video-production-brief.md), filling only relevant fields in your project/private output workspace. For example: “Compare these documents and explain their disagreements,” “Teach this concept with a worked example and practice,” or “Adapt this lesson into a narrated video with portrait and landscape versions, captions, and an editable source.”
+
+The production workflow discovers available tools and services for each job. Installing these skills does not install a video engine, provision provider accounts, authorize paid generations, or publish media. Missing render prerequisites are reported explicitly while useful script/storyboard work continues. See the [video service workflow](references/video/production-workflow-and-services.md) and [tool routes](references/video/tools-and-skills.md).
+
+## Sports betting and prediction markets
+
+Use [Sports Betting Research](agents/sports_betting_agent_md.md) to analyze fixtures, sportsbook lines, and simulated wagers. Use [Prediction Market Research](agents/prediction_market_agent_md.md) for event probabilities, contract wording, and simulated contract pricing. For a sports event listed on both, each role evaluates its venue's settlement terms before comparing the results.
+
+Both roles use public or supplied data, timestamp their evidence, and support [logged forecasts and paper evaluation](references/forecasting/forecast-validation-and-paper-evaluation.md). Example requests include “Evaluate this fixture against these three-way odds” and “Compare my forecast with this contract's order book and resolution rules.”
+
+The workspace routes the [forecast journal](agents-skills/skills/forecast-journal-and-calibration/SKILL.md), [sportsbook odds](agents-skills/skills/sportsbook-odds-and-settlement/SKILL.md), and [event contract](agents-skills/skills/event-contract-resolution-and-pricing/SKILL.md) skills directly from their bundled copies.
+
+Use [Scheduled Virtuals Research](agents/scheduled_virtuals_agent_md.md) for SportyBet's scheduled simulated leagues. It tests patterns in completed virtual rounds against league baselines and records forward paper entries.
+
 ## Git and privacy checks
 
-The root `.gitignore` is an allowlist for reusable source. It excludes profiles, broker integrations, machine state, archives, and historical workspace reports. The audit checks public source only, so private records are not treated as reusable documentation.
+The root `.gitignore` is an allowlist for reusable source. Keep local reviews and implementation notes in `docs/` and personal context in `profile/`. The documentation audit checks the maintained public source.
 
 ```sh
 python3 scripts/audit_docs.py

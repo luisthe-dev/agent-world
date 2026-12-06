@@ -1,6 +1,6 @@
 # Laravel Reference: Clean Architecture, Repositories, Ledger & Multi-Persona Authorization
 
-> **Context Pointer Target:** Loaded by [`laravel_agent_md.md`](../../laravel_agent_md.md) when designing module layers (FormRequests, Controllers, Services/Actions, Repositories, JsonResources), schemas, migrations, financial ledgers, or third-party integrations.
+> **Context Pointer Target:** Loaded by [`laravel_agent_md.md`](../../agents/laravel_agent_md.md) when designing module layers (FormRequests, Controllers, Services/Actions, Repositories, JsonResources), schemas, migrations, financial ledgers, or third-party integrations.
 > **Live Best-Practice Rule:** Consult official Laravel documentation (`https://laravel.com/docs`), PHP manual, for the latest syntax. Consult specialized workspace skills on-demand only when tackling edge cases.
 
 ---

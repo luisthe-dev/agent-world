@@ -1,6 +1,6 @@
 # Next.js Reference: Implementation Plans, Design Fidelity, Forms, Axios Live Data & Architecture
 
-> **Context Pointer Target:** Loaded by [`nextjs_agent_md.md`](../../nextjs_agent_md.md) when planning implementations, designing UI components, setting up global CSS themes, drafting missing screen designs, building forms, modals, or Axios live API integrations.
+> **Context Pointer Target:** Loaded by [`nextjs_agent_md.md`](../../agents/nextjs_agent_md.md) when planning implementations, designing UI components, setting up global CSS themes, drafting missing screen designs, building forms, modals, or Axios live API integrations.
 > **Live Best-Practice Rule:** Consult official Next.js (`https://nextjs.org/docs`), React (`https://react.dev`), Tailwind CSS (`https://tailwindcss.com/docs`), and Shadcn UI documentation for current patterns. Consult one specific workspace skill only when a concrete edge case requires it; do not scan or preload a skill list.
 
 ---

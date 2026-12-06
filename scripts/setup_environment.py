@@ -13,7 +13,7 @@ CORE_SKILLS = ['performance-aware-coding', 'untangle-codebase', 'review-and-refi
 
 
 def agents(root=ROOT):
-    return sorted(p.name.removesuffix('_agent_md.md') for p in root.glob('*_agent_md.md'))
+    return sorted(p.stem.removesuffix('_agent_md') for p in (root / 'agents').glob('*_agent_md.md') if p.is_file())
 
 
 def read_preferences(root=ROOT):
@@ -138,7 +138,7 @@ def main():
     skills.add_argument('--target', choices=['codex', 'claude', 'antigravity', 'agents'], default='codex')
     skills.add_argument('--dest', type=Path, help='Explicit installation directory')
     skills.add_argument('--skill', action='append', dest='skills')
-    skills.add_argument('--all', action='store_true', help='Install all eight bundled skills')
+    skills.add_argument('--all', action='store_true', help='Install all bundled skills')
     skills.add_argument('--replace', action='store_true')
     skills.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()

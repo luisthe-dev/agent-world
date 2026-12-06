@@ -1,6 +1,6 @@
 # Shared Reference: Multi-Persona System Suites, Closed-Loop Workflows & Notification Fan-Out
 
-> **Context Pointer Target:** Single Source of Truth loaded by [`laravel_agent_md.md`](../../laravel_agent_md.md), [`nestjs_agent_md.md`](../../nestjs_agent_md.md), [`nextjs_agent_md.md`](../../nextjs_agent_md.md), [`product_project_manager_agent_md.md`](../../product_project_manager_agent_md.md), and [`executive_council_agent_md.md`](../../executive_council_agent_md.md).
+> **Context Pointer Target:** Single Source of Truth loaded by [`laravel_agent_md.md`](../../agents/laravel_agent_md.md), [`nestjs_agent_md.md`](../../agents/nestjs_agent_md.md), [`nextjs_agent_md.md`](../../agents/nextjs_agent_md.md), [`product_project_manager_agent_md.md`](../../agents/product_project_manager_agent_md.md), and [`executive_council_agent_md.md`](../../agents/executive_council_agent_md.md).
 > **Anti-Fragmentation Mandate:** Never build a half-wired platform where one role (e.g., Merchant or Admin) has views while the counterparty (Buyer, Guest, Team Member, or Compliance Officer) hits dead ends. Every workflow must be implemented as a **complete, closed loop across all participating user types**.
 
 ---

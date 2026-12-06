@@ -1,6 +1,6 @@
 # Shared Reference: Executive Council `AI World` HQ Documentation & 4-Prompt Handoff Templates
 
-> **Context Pointer Target:** Loaded by [`executive_council_agent_md.md`](../../executive_council_agent_md.md) during **Stage 5 (Post-Confirmation `AI World` HQ Documentation & Project Compartmentalization)**.
+> **Context Pointer Target:** Loaded by [`executive_council_agent_md.md`](../../agents/executive_council_agent_md.md) during **Stage 5 (Post-Confirmation `AI World` HQ Documentation & Project Compartmentalization)**.
 
 ---
 

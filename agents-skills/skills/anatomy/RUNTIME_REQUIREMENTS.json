@@ -1,0 +1,5 @@
+{
+  "node": ">=20.10",
+  "browser": "Chrome or Chromium for browser-based audits",
+  "source_commit": "e6600ffc4e8e6620eeb45bf49bcdbd5e4b84163f"
+}
