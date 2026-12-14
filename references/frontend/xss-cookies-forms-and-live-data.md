@@ -2,6 +2,12 @@
 
 This guide establishes the non-negotiable systems engineering standards for defending client-side applications against Cross-Site Scripting (XSS), securing authentication credentials and cookies, enforcing clean form input hygiene (never prefilled), and integrating live backend APIs via Axios with zero runtime mocks.
 
+## Frontend API verification gate
+
+- For frontend changes that depend on backend behavior, review the published API contract and smoke-test the affected endpoints in the appropriate environment before implementing the dependent integration. Record the live verification evidence for the affected flow.
+- If an affected contract or endpoint is unavailable, identify the blocker for the backend owner and continue independent work. Production integration requires real provider or backend responses.
+- For copy, layout, accessibility, and other UI changes that can be implemented and verified independently of backend behavior, proceed with the project's applicable UI checks. If a change affects an API-dependent behavior, such as form submission or validation driven by a server response, apply the live verification gate to that flow.
+
 ---
 
 ## 1. Cross-Site Scripting (XSS) Prevention & DOM Sanitization

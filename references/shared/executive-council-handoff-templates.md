@@ -277,6 +277,6 @@ Set your active project root to `<AI_World>/[ProjectName]/`. Before planning, sc
     - `.env.example` with safe local defaults, runtime validation with Zod (`src/env.mjs`).
 
 ## 2. First Action: Implementation Plan & Component Inventory
-1. Author the **Implementation Plan & Granular Task List** artifact before writing code, after inspecting `<ProjectRoot>/screens/` and verifying live endpoints against `docs/API_DOCUMENTATION.md`.
+1. Inspect the relevant assets under `<ProjectRoot>/screens/` and author the **Implementation Plan & Granular Task List** before writing code. For API-dependent UI changes, verify the affected endpoints against `docs/API_DOCUMENTATION.md` before implementing those integrations. Continue independent UI work when an endpoint is unavailable.
 2. Consult specific skills from `~/.agents/skills/` on-demand only if required for a specific edge case.
 ```
