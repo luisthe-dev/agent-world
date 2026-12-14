@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Check local Markdown links/anchors, routing parity, portability, contracts, and version policy."""
+from collections import Counter
+from collections.abc import Iterator
 from pathlib import Path
 import re
 
@@ -28,9 +30,7 @@ EXPECTED_SEVEN_SECTIONS = [
 ]
 
 
-def extract_h2_headings(content: str) -> list[str]:
-    """Return all H2 headings outside backtick (```) and tilde (~~~) fenced code blocks."""
-    headings: list[str] = []
+def unfenced_lines(content: str) -> Iterator[str]:
     in_fence = False
     fence_char = ''
     fence_len = 0
@@ -44,15 +44,18 @@ def extract_h2_headings(content: str) -> list[str]:
                 fence_char = m.group(1)[0]
                 fence_len = len(m.group(1))
                 continue
-            if re.match(r'^##\s+', line):
-                headings.append(line.strip())
+            yield line
         else:
             close_m = re.match(rf'^{re.escape(fence_char)}{{{fence_len},}}\s*$', stripped)
             if close_m:
                 in_fence = False
                 fence_char = ''
                 fence_len = 0
-    return headings
+
+
+def extract_h2_headings(content: str) -> list[str]:
+    """Return H2 headings outside fenced code blocks."""
+    return [line.strip() for line in unfenced_lines(content) if re.match(r'^##\s+', line)]
 
 
 def validate_seven_section_headings(content: str, doc_label: str = '<doc>') -> list[str]:
@@ -106,6 +109,44 @@ def get_anchors(path: Path) -> set[str]:
                 anchors.add(slugify(match.group(1)))
         _anchor_cache[path] = anchors
     return _anchor_cache[path]
+
+
+def validate_role_table(
+    content: str, section: str, expected: set[str], doc_label: str,
+) -> list[str]:
+    """Check that each master specification appears once in the table's specification column."""
+    counts: Counter[str] = Counter()
+    in_section = False
+    in_table = False
+    previous_row = False
+    for line in unfenced_lines(content):
+        if re.match(r'^#{1,2}\s+', line):
+            if in_section:
+                break
+            in_section = line.strip() == section
+        if not in_section:
+            continue
+        row = line.strip()
+        if not row.startswith('|'):
+            in_table = previous_row = False
+            continue
+        if previous_row and re.fullmatch(r'(?:\|\s*:?-+:?\s*){3}\|', row):
+            in_table = True
+        elif in_table:
+            columns = row.split('|', 3)
+            if len(columns) == 4:
+                counts.update(re.findall(r'\]\((agents/[^/()]+_agent_md\.md)\)', columns[2]))
+        previous_row = True
+
+    errors = []
+    for target in sorted(expected - counts.keys()):
+        errors.append(f'{doc_label}: missing role table entry: {target}')
+    for target, count in sorted(counts.items()):
+        if target not in expected:
+            errors.append(f'{doc_label}: unknown role table entry: {target}')
+        if count > 1:
+            errors.append(f'{doc_label}: duplicate role table entry ({count}x): {target}')
+    return errors
 
 
 def run_audit() -> list[str]:
@@ -177,12 +218,13 @@ def run_audit() -> list[str]:
         if not (ROOT / target).exists():
             errors.append(f'AGENTS.md: missing routing target: {target}')
 
-    for spec in sorted(master_specs):
-        target = spec.relative_to(ROOT).as_posix()
-        if f']({target})' not in route_text:
-            errors.append(f'AGENTS.md: unrouted master specification: {target}')
-        if f']({target})' not in index_text:
-            errors.append(f'PROJECT_INDEX.md: unindexed master specification: {target}')
+    expected_specs = {spec.relative_to(ROOT).as_posix() for spec in master_specs}
+    errors.extend(validate_role_table(
+        route_text, '## 1. Domain-to-Agent Auto-Routing Matrix', expected_specs, 'AGENTS.md',
+    ))
+    errors.extend(validate_role_table(
+        index_text, '## Master specifications', expected_specs, 'PROJECT_INDEX.md',
+    ))
 
     return errors
 
