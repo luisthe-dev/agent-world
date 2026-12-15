@@ -60,6 +60,10 @@ class TestRoleTables(unittest.TestCase):
         'AGENTS.md': '## 1. Domain-to-Agent Auto-Routing Matrix',
         'PROJECT_INDEX.md': '## Master specifications',
     }
+    headers = {
+        'AGENTS.md': '| Task Domain / Trigger | Primary Master Specification(s) | Progressive-Disclosure References |',
+        'PROJECT_INDEX.md': '| Area | Specification | Primary references |',
+    }
 
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
@@ -77,7 +81,7 @@ class TestRoleTables(unittest.TestCase):
 
     def write_table(self, name, rows):
         (self.root / name).write_text(
-            f'{self.headings[name]}\n\n| Task | Specification | References |\n'
+            f'{self.headings[name]}\n\n{self.headers[name]}\n'
             f'| --- | --- | --- |\n{rows}\n## Other links\n\nSee {self.link}.\n',
         )
 
@@ -105,6 +109,34 @@ class TestRoleTables(unittest.TestCase):
     def test_ignores_a_detached_row_in_the_routing_section(self):
         self.write_table('AGENTS.md', f'\nExample below the table.\n\n{self.row}')
         self.assertEqual(run_audit(), [f'AGENTS.md: missing role table entry: {self.target}'])
+
+    def test_unrelated_tables_cannot_supply_or_duplicate_role_entries(self):
+        unrelated = f'\n| Example case | Example Markdown | Note |\n| --- | --- | --- |\n{self.row}'
+        for name in self.headings:
+            with self.subTest(document=name):
+                self.write_table(name, unrelated)
+                self.assertEqual(run_audit(), [f'{name}: missing role table entry: {self.target}'])
+                self.write_table(name, self.row + unrelated)
+                self.assertEqual(run_audit(), [])
+
+    def test_fence_terminates_the_designated_table(self):
+        for name in self.headings:
+            with self.subTest(document=name):
+                self.write_table(name, f'~~~markdown\nexample\n~~~\n{self.row}')
+                self.assertEqual(run_audit(), [f'{name}: missing role table entry: {self.target}'])
+                self.write_table(name, self.row)
+
+    def test_inline_code_cannot_supply_role_entry(self):
+        for name in self.headings:
+            with self.subTest(document=name):
+                self.write_table(name, f'| Sample | ``[`sample`]({self.target})`` | Reference |\n')
+                self.assertEqual(run_audit(), [f'{name}: missing role table entry: {self.target}'])
+                self.write_table(name, self.row)
+
+    def test_escaped_pipe_stays_inside_its_cell(self):
+        for name in self.headings:
+            self.write_table(name, f'| Sample \\| Example | [`sample`]({self.target}) | Reference |\n')
+        self.assertEqual(run_audit(), [])
 
 
 if __name__ == '__main__':

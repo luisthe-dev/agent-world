@@ -18,6 +18,10 @@ PINNED_IMAGE = re.compile(
     re.IGNORECASE,
 )
 HOST_PATH = re.compile(r'(?:/home/[A-Za-z0-9._-]+/|file:///)')
+ROLE_LINK_OR_CODE = re.compile(
+    r'\\.|(?<!`)(?P<ticks>`+)(?!`).*?(?<!`)(?P=ticks)(?!`)'
+    r'|\[[^\[\]]+\]\((?P<role>agents/[^/()]+_agent_md\.md)\)',
+)
 
 EXPECTED_SEVEN_SECTIONS = [
     '## 1. Mandatory directives',
@@ -43,6 +47,8 @@ def unfenced_lines(content: str) -> Iterator[str]:
                 in_fence = True
                 fence_char = m.group(1)[0]
                 fence_len = len(m.group(1))
+                # A fenced block also terminates any preceding Markdown table.
+                yield ''
                 continue
             yield line
         else:
@@ -112,13 +118,13 @@ def get_anchors(path: Path) -> set[str]:
 
 
 def validate_role_table(
-    content: str, section: str, expected: set[str], doc_label: str,
+    content: str, section: str, header: tuple[str, str, str], expected: set[str], doc_label: str,
 ) -> list[str]:
     """Check that each master specification appears once in the table's specification column."""
     counts: Counter[str] = Counter()
     in_section = False
     in_table = False
-    previous_row = False
+    previous_was_header = False
     for line in unfenced_lines(content):
         if re.match(r'^#{1,2}\s+', line):
             if in_section:
@@ -127,16 +133,17 @@ def validate_role_table(
         if not in_section:
             continue
         row = line.strip()
-        if not row.startswith('|'):
-            in_table = previous_row = False
-            continue
-        if previous_row and re.fullmatch(r'(?:\|\s*:?-+:?\s*){3}\|', row):
+        columns = tuple(cell.strip() for cell in re.split(r'(?<!\\)\|', row)[1:-1])
+        if in_table:
+            if not row.startswith('|') or not row.endswith('|'):
+                break
+            if len(columns) >= 2:
+                counts.update(
+                    match['role'] for match in ROLE_LINK_OR_CODE.finditer(columns[1]) if match['role']
+                )
+        elif previous_was_header and re.fullmatch(r'(?:\|\s*:?-+:?\s*){3}\|', row):
             in_table = True
-        elif in_table:
-            columns = row.split('|', 3)
-            if len(columns) == 4:
-                counts.update(re.findall(r'\]\((agents/[^/()]+_agent_md\.md)\)', columns[2]))
-        previous_row = True
+        previous_was_header = row.startswith('|') and row.endswith('|') and columns == header
 
     errors = []
     for target in sorted(expected - counts.keys()):
@@ -220,10 +227,13 @@ def run_audit() -> list[str]:
 
     expected_specs = {spec.relative_to(ROOT).as_posix() for spec in master_specs}
     errors.extend(validate_role_table(
-        route_text, '## 1. Domain-to-Agent Auto-Routing Matrix', expected_specs, 'AGENTS.md',
+        route_text, '## 1. Domain-to-Agent Auto-Routing Matrix',
+        ('Task Domain / Trigger', 'Primary Master Specification(s)', 'Progressive-Disclosure References'),
+        expected_specs, 'AGENTS.md',
     ))
     errors.extend(validate_role_table(
-        index_text, '## Master specifications', expected_specs, 'PROJECT_INDEX.md',
+        index_text, '## Master specifications', ('Area', 'Specification', 'Primary references'),
+        expected_specs, 'PROJECT_INDEX.md',
     ))
 
     return errors
