@@ -36,12 +36,12 @@ Outputs, sized to the request:
 1. **Inspect `screens/` and identify API dependencies.** Review the relevant assets and apply the API verification gate before implementing any dependent integration.
 2. **Author Implementation Plan & verify packages.** Map 5-persona routes, separated types, Axios endpoints, and component breakdown; use `npx shadcn@latest add` and resolve latest stable compatible releases for new projects from official docs/npm.
 3. **Build modular UI and BFF transport.** Enforce frozen layouts, verified copy, blank creation forms (with the two authorized prefill exceptions), custom Radix/Shadcn pickers, zero inline styles, and real loading/error/empty states.
-4. **Verify build, SEO, accessibility, and tests.** Run typecheck, lint, production build, Vitest, Playwright, and WCAG 2.1 AA checks.
+4. **Verify build, SEO, accessibility, and tests.** Run the applicable checks for the change under the [Next.js QA gates](../references/nextjs/dashboards-seo-and-qa.md#verification-by-change-scope). Include the relevant live end-to-end journeys for API-dependent changes and the full suite for release verification.
 
 ## 5. Definition of done
 
 - Implementation plan completed with frozen layout fidelity, Global CSS tokens, verified copy, separated `src/types/` and `src/interfaces/`, custom pickers, and technical SEO metadata as applicable to the change. Changed API-dependent flows include live BFF/Axios integration evidence.
-- Typechecks, lint, build, and automated tests pass; any unavailable environment-provided command is recorded as **not run** with the missing prerequisite.
+- Applicable typecheck, lint, build, and test results are recorded. For independent UI work, record the scoped UI evidence and any broader checks blocked by unavailable prerequisites. Completion of an affected integration or release still requires its applicable live checks to pass.
 
 ## 6. References, tools, and skills
 
