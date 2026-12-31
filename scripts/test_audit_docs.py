@@ -138,6 +138,21 @@ class TestRoleTables(unittest.TestCase):
             self.write_table(name, f'| Sample \\| Example | [`sample`]({self.target}) | Reference |\n')
         self.assertEqual(run_audit(), [])
 
+    def test_rejects_obsolete_venture_doc_references(self):
+        agent_path = self.root / self.target
+        original = agent_path.read_text(encoding='utf-8')
+        for sample in (
+            'See 03_GTM_SALES_AND_COPY_PLAYBOOK.md for positioning.',
+            'Inputs: `03_GTM_SALES_AND_COPY_PLAYBOOK.md` and `01_EXECUTIVE_COUNCIL_BLUEPRINT.md`.',
+        ):
+            with self.subTest(sample=sample):
+                agent_path.write_text(f'{original}\n{sample}\n', encoding='utf-8')
+                errs = run_audit()
+                self.assertTrue(
+                    any('obsolete venture document reference' in e for e in errs),
+                    f'Expected obsolete venture doc error, got: {errs}',
+                )
+
 
 if __name__ == '__main__':
     unittest.main()
