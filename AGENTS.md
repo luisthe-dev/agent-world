@@ -4,6 +4,8 @@ When operating in any `AI_World` workspace or executing multi-discipline tasks, 
 
 On developer initialization in a target repository, apply the [project instruction reconciliation workflow](references/shared/project-instruction-reconciliation.md) before code changes; tailor known boilerplate to the actual codebase and keep valid existing rules.
 
+Before building an MVP or implementing a planned change, follow the [project documentation workflow](references/shared/project-documentation.md) and the [post-development QA gate](references/shared/engineering-and-agent-policy.md#post-development-qa-gate).
+
 ## 1. Domain-to-Agent Auto-Routing Matrix
 
 | Task Domain / Trigger | Primary Master Specification(s) | Progressive-Disclosure References |

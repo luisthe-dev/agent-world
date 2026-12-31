@@ -26,7 +26,7 @@ Act as the Principal UI/UX Product Designer and Design Engineer bridging radical
 
 ## 3. Inputs and outputs
 
-Inputs: `04_UI_UX_DESIGN_PROMPTS.md` (app overview, consolidated screen inventory, core questions each view answers), existing `screens/*/DESIGN.md` tokens (when extending a product), and approved marketing/legal copy.
+Inputs: the canonical project document (`docs/PROJECT.md` or the project's established equivalent) and linked user story flows (app overview, screen inventory, and core questions each view answers), existing `screens/*/DESIGN.md` tokens (when extending a product), and approved marketing/legal copy.
 
 Outputs, sized to the request:
 - Discrete per-screen folders under `<ProjectRoot>/screens/<screen-slug>/` containing `code.html`, 2x high-DPI `screen.png`, and `DESIGN.md` design tokens.

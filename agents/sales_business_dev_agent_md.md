@@ -27,7 +27,7 @@ Act as Head of Business Development, VP of Sales, and RevOps Strategist converti
 
 ## 3. Inputs and outputs
 
-Inputs: ICP criteria, verified positioning (`03_GTM_SALES_AND_COPY_PLAYBOOK.md`), approved custody/pricing/VAT disclosures, target account signals (hiring, funding, regulatory shifts, stack migrations), and demo environment access.
+Inputs: ICP criteria, verified positioning in the canonical project document (`docs/PROJECT.md` or the project's established equivalent) and linked user story flows, approved custody/pricing/VAT disclosures, target account signals (hiring, funding, regulatory shifts, stack migrations), and demo environment access.
 
 Outputs, sized to the request:
 - Tiered target account plan and compliant sourcing criteria (LinkedIn Sales Navigator, Apollo, verified business directories/Google Maps).

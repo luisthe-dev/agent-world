@@ -26,6 +26,17 @@ When a development agent is initialized or onboards a codebase, follow the [proj
 
 A test double is not a production runtime integration. Do not weaken a critical end-to-end assertion merely to avoid arranging its dependencies.
 
+## Development tooling
+
+Backend and frontend engineers must install and configure a linter, a static analyzer or type checker, and an automated test runner for every codebase they develop, including existing projects and web and mobile clients. Reuse working project tools and install compatible tools for any missing capability. Record tool dependencies or SDK requirements and configuration in the repository, and provide reproducible project commands. Run the applicable lint, analysis, and test checks before developer sign-off and include their results in the QA handoff. If a required tool or check is blocked, record the missing prerequisite and keep sign-off pending.
+
+## External API logging and retention
+
+- Persist a structured record in a dedicated database log table for every outbound API attempt to an external party and every inbound API request from one, including webhooks, callbacks, retries, rejections, and failures. Capture at the shared integration boundary. Record the timestamp, direction, provider or integration, method, safe route or operation name, correlation ID, outcome or status, and duration.
+- Separate diagnostic API logs from mandatory business and financial audit records. A provider action can succeed before telemetry persistence fails, so logging failures or traffic spikes must not silently duplicate, drop, or misreport committed effects. Preserve idempotency keys and reconciliation state in the authoritative business transaction, use bounded durable capture or buffered ingestion where appropriate, restrict log-table access to authorized roles, and emit alerts when log capture or pruning fails. Test logging outages, backpressure, and retry paths alongside normal flows.
+- Redact credentials and secrets before persistence or emission to any log or trace. Use an allowlist of safe metadata and omit raw request and response bodies by default. Sanitize any additional approved fields, including URLs, query strings, headers, payloads, and error details. Exclude passwords, API keys, authorization headers, cookies, tokens, signing secrets, and other sensitive data. Route credentialed client integrations through a server-side adapter or BFF and persist their logs there.
+- Attach an automated prune schedule to each log table. Document the table, retention period, access controls, job or database policy, and execution cadence in project configuration or operations documentation. Configure the period for the project's privacy, contractual, and operational requirements. Verify the schedule is active and that pruning expires old rows while preserving rows within retention.
+
 ## Product state, user interaction and invariant verification
 
 For every approved stateful or interactive feature, follow the [product invariant verification contract](product-invariant-verification.md): define the state/action/role and interaction matrix, test reachable states and expected valid, invalid, denied, alternate, failure and recovery transitions, report scoped coverage counts and verify actual application behavior. Choose stronger bounded/property/proof evidence for consequential invariants; record assumptions, isolated known-failure control, model-to-code correspondence and limitations. Existing release gates remain binding.
@@ -43,6 +54,12 @@ Do not hardcode framework or package versions in agent specifications, routing t
 ## Role contracts and handoffs
 
 For cross-role work, pass a concise handoff containing: objective and accepted scope; decisions and assumptions; interfaces or artifacts produced; unresolved risks; verification evidence; and the next owner. Each role should make ownership and completion evidence explicit in its own specification.
+
+### Post-development QA gate
+
+Every software project requires review by the [QA & Test Engineer](../../agents/qa_test_engineer_agent_md.md) after all implementing dev agents sign off on the same delivered revision. Use the [dev-to-QA handoff template](../../templates/workflows/dev-to-qa-handoff.md) or link equivalent PR or CI evidence. The handoff must cover revision under test, developer sign-off, acceptance criteria, reproduction commands, lint, static analysis, test evidence, and applicable external API logging, redaction, and retention evidence. QA verifies behavior independently and records **pass**, **fail**, or **blocked** for that revision. Any failure, missing check, or pending developer sign-off keeps the gate closed. After a fix, obtain renewed developer sign-off and independent QA verification for the updated revision.
+
+After QA passes, close the plan through the [project documentation workflow](project-documentation.md#close-a-verified-change).
 
 ## Right-size coordination and verification
 

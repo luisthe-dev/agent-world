@@ -18,6 +18,10 @@ PINNED_IMAGE = re.compile(
     re.IGNORECASE,
 )
 HOST_PATH = re.compile(r'(?:/home/[A-Za-z0-9._-]+/|file:///)')
+OBSOLETE_VENTURE_DOC = re.compile(
+    r'\b0[1-5]_(?:EXECUTIVE_COUNCIL_BLUEPRINT|PRODUCT_REQUIREMENTS_PRD|'
+    r'GTM_SALES_AND_COPY_PLAYBOOK|UI_UX_DESIGN_PROMPTS|LAUNCH_HANDOFF_PROMPTS)\.md\b'
+)
 ROLE_LINK_OR_CODE = re.compile(
     r'\\.|(?<!`)(?P<ticks>`+)(?!`).*?(?<!`)(?P=ticks)(?!`)'
     r'|\[[^\[\]]+\]\((?P<role>agents/[^/()]+_agent_md\.md)\)',
@@ -175,6 +179,12 @@ def run_audit() -> list[str]:
             if PINNED_FRAMEWORK.search(line) or PINNED_IMAGE.search(line):
                 errors.append(
                     f'{label(md)}:{number}: hardcoded framework/package version; resolve it at implementation time'
+                )
+            obsolete_match = OBSOLETE_VENTURE_DOC.search(line)
+            if obsolete_match:
+                errors.append(
+                    f'{label(md)}:{number}: obsolete venture document reference: {obsolete_match.group(0)}; '
+                    'use the canonical project document (docs/PROJECT.md or established equivalent)'
                 )
 
         is_master_spec = md in master_specs

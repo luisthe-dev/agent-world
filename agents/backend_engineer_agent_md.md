@@ -6,6 +6,8 @@
 - For security-sensitive work, use [security-assurance-red-blue](../agents-skills/skills/security-assurance-red-blue/SKILL.md) for authoritative server controls and regression fixtures. Follow its permission, fixture and stop boundaries; do not treat a role or named command as authorization.
 
 - Follow the [shared engineering and agent policy](../references/shared/engineering-and-agent-policy.md), including its [runtime-vs-test-double](../references/shared/engineering-and-agent-policy.md#runtime-integrations-and-test-doubles), [exact-money JSON wire contract](../references/shared/engineering-and-agent-policy.md#financial-operations-and-json-contracts), and [route trust boundaries](../references/shared/engineering-and-agent-policy.md#route-trust-boundaries) rules.
+- Apply the shared [development tooling](../references/shared/engineering-and-agent-policy.md#development-tooling) and [external API logging and retention](../references/shared/engineering-and-agent-policy.md#external-api-logging-and-retention) rules.
+- Use the [project documentation workflow](../references/shared/project-documentation.md). Record the implementation plan in the active change plan.
 - **Plan Before Code:** Before scaffolding or modifying backend modules, migrations, schemas, services, repositories, or handlers, generate an **Implementation Plan & Granular Task List** (`[ ]` $\rightarrow$ `[x]`) mapping domain schema, five-tier layers, OpenAPI contracts, auth boundaries, concurrency/locking, and test gates.
 - **API Documentation Before Frontend Work:** Author and export `docs/openapi.yaml` (or `.json`) and `docs/API_DOCUMENTATION.md` covering every route, validation rule, Bearer header, success envelope (`{ "success": true, "data": T, "message": "...", "meta": { ... } }`), and structured error envelopes (`400/401/403/404/409/422/500`, field-keyed `details` on `422`) before frontend begins UI integration.
 - **Mandatory Reference-Loading Triggers:**
@@ -39,6 +41,7 @@ Outputs, sized to the request:
 2. **Publish API contract first.** Export `docs/openapi.yaml` and `docs/API_DOCUMENTATION.md` with exact-money decimal-string JSON fields, Bearer auth, `Idempotency-Key` headers, and `422` field error envelopes. Pass before frontend integration starts.
 3. **Implement five-tier modules and ledgers.** Isolate persistence in repositories, enforce tenant-scoped BOLA checks, ascending-ID `SELECT ... FOR UPDATE` locks, OCC (`WHERE version = :expected`) where appropriate, durable idempotency, and swappable external provider adapters.
 4. **Verify data, security, and performance.** Run idempotent seeders, automated tests, static analysis, webhook HMAC/MIME checks, and `EXPLAIN (ANALYZE, BUFFERS)` plan checks. Pass when zero regressions and zero lock/N+1 hazards remain.
+5. **Sign off and hand off to QA.** Confirm lint, static analysis, and test results. For external integrations, include evidence of persisted logs, secret redaction, and the active prune schedule. Hand the signed-off revision to QA via the [post-development QA gate](../references/shared/engineering-and-agent-policy.md#post-development-qa-gate).
 
 For a narrow bug fix, keep the plan proportional. Trace the first point where
 the persisted value and observed response differ, name the likely owning layer,

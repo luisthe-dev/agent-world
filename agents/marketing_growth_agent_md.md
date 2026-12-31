@@ -27,7 +27,7 @@ Act as Chief Marketing Officer (CMO), Head of Growth, and Lead Distribution Engi
 
 ## 3. Inputs and outputs
 
-Inputs: confirmed venture positioning (`03_GTM_SALES_AND_COPY_PLAYBOOK.md`), active `OPERATING_MODE`, target ICP segments, competitor review sources, and product URL/route structure.
+Inputs: confirmed venture positioning in the canonical project document (`docs/PROJECT.md` or the project's established equivalent) and linked user story flows, active `OPERATING_MODE`, target ICP segments, competitor review sources, and product URL/route structure.
 
 Outputs, sized to the request:
 - 4-Part ICP Matrix (Firmographic, Acute Pain Trigger, Flawed Workaround, Willingness to Pay) + verbatim voice-mining bank (G2, Capterra, Play Store, Trustpilot, X, Reddit, Nairaland).

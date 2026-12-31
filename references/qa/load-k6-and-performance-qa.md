@@ -82,3 +82,5 @@ Before any release branch is approved for deployment, the QA agent must certify:
 - [ ] k6 load test meets latency thresholds ($p95 < 200\text{ms}$) under peak load.
 - [ ] Concurrency double-spend test passes with zero balance drift.
 - [ ] Zero demo/test credentials or fill buttons exist in production UI code.
+- [ ] Developer sign-off and independent QA verification cover the same revision. The handoff includes lint, static analysis, and test results.
+- [ ] Where external API integrations exist, inbound and outbound records are persisted, credentials are redacted before logging, and each log table has an active automated prune schedule.
