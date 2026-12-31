@@ -4,37 +4,25 @@
 
 ---
 
-## 1. The `AI World` Directory & Documentation Protocol (Mandatory Upon Idea Confirmation)
+## 1. Canonical Project Documentation After Founder Confirmation
 
-Whenever an idea is confirmed by the founder after the Stage 1–4 Council Grill & Teardown, the Executive Council must **automatically create and populate** the following directory structure inside `<AI_World>/`:
+After the founder confirms the idea and provisioning, complete the [project documentation workflow](project-documentation.md) in the project's own workspace:
 
 ```text
 <AI_World>/
-├── Council/                                    # MAIN EXECUTIVE COUNCIL HQ (Central Command & Portfolio Registry)
-│   ├── README.md                               # Main HQ Registry tracking all confirmed ventures & status
-│   └── <project-slug>/                         # Complete Master Dossier for the Confirmed Idea
-│       ├── 01_EXECUTIVE_COUNCIL_BLUEPRINT.md   # 8-Point Blueprint, 7-Seat Teardown, Pre-Mortem & Unit Economics
-│       ├── 02_PRODUCT_REQUIREMENTS_PRD.md      # 5-Persona Suites, State Machine, 3-Bucket Ledger, Notification Matrix
-│       ├── 03_GTM_SALES_AND_COPY_PLAYBOOK.md   # April Dunford Positioning, Hero Copy, PLG Viral Loop & Sales Cadences
-│       ├── 04_UI_UX_DESIGN_PROMPTS.md          # Internal UI/UX Agent Prompts (Discrete 1-Screen PNGs, No External Tools)
-│       └── 05_LAUNCH_HANDOFF_PROMPTS.md        # Prompt 1 (Charter) + Prompt 2 (UI/UX) + Prompt 3 (Backend) + Prompt 4 (Frontend)
-│
-└── <ProjectName>/                              # DEDICATED PROJECT WORKSPACE FOLDER (Isolated Per Project)
-    └── docs/                                   # Synchronized copy of all 5 documents for local workspace agents
-        ├── 01_EXECUTIVE_COUNCIL_BLUEPRINT.md
-        ├── 02_PRODUCT_REQUIREMENTS_PRD.md
-        ├── 03_GTM_SALES_AND_COPY_PLAYBOOK.md
-        ├── 04_UI_UX_DESIGN_PROMPTS.md
-        └── 05_LAUNCH_HANDOFF_PROMPTS.md
+├── Council/
+│   └── README.md                      # Registry linking to each project document
+└── <ProjectName>/
+    └── docs/
+        ├── PROJECT.md                  # Canonical project source
+        ├── flows/                     # Linked user story flow documents
+        └── plans/
+            └── mvp.md                 # Active MVP plan, closed after developer and QA sign-off
 ```
 
-### Required Contents of the 5 Confirmed Venture Documents
-All 5 documents must adhere strictly to the **High-Density, Concise Documentation Standard**: strictly zero narrative filler, zero theoretical essays, and zero conversational fluff. Rely on compact requirement tables, state machine transitions, exact 64-bit integer subunit formulas (`kobo`/`cents`), and bulleted technical invariants so that downstream coding agents can parse and execute them with maximum speed and minimum context token weight. Never leave generic placeholders (`[INSERT X]`) in any drafted file:
-1. **`01_EXECUTIVE_COUNCIL_BLUEPRINT.md`:** Venture Identity, `OPERATING_MODE` (`NIGERIA_VENTURE` vs. `TURNKEY_TEMPLATE`), 7-Seat Executive Synthesis, 6-Month Pre-Mortem & Antidotes, Unit Economics (path to the user-defined net revenue goal), and Legal/TSP/KYC/NDPA/GDPR/FCCPC/NRS Compliance Architecture.
-2. **`02_PRODUCT_REQUIREMENTS_PRD.md`:** Complete **5-Persona Functional Requirements** (Merchant, Buyer, Counterparty Guest `/p/[token]`, Organization Team, Role-Segregated Admin with Maker-Checker), Acceptance Criteria, **State Machine**, **3-Bucket Sub-Wallet** (`Available`, `Locked Escrow`, `Dispute Reserve`), **Notification Matrix**, and **Gate 1 vs. Gate 2 Constructive Roadmap**.
-3. **`03_GTM_SALES_AND_COPY_PLAYBOOK.md`:** April Dunford 5-Pillar Positioning, 5-Second Hero Copy, Microcopy, PLG `/p/[token]` Viral Loop, Programmatic SEO + `llms.txt`, and MEDDPICC Sales Matrix.
-4. **`04_UI_UX_DESIGN_PROMPTS.md`:** Populated **Prompt 2 (App Overview, Consolidated Screen Inventory, and Core Questions Each View Answers)** for our internal **UI/UX Product Designer Agent** (`ui_ux_designer_agent_md.md`) to output discrete single-page PNGs (`screen.png`) + `DESIGN.md` + `code.html` into `<ProjectRoot>/screens/<screen-slug>/` with full creative autonomy. Never multi-page images.
-5. **`05_LAUNCH_HANDOFF_PROMPTS.md`:** Populated **Prompt 1 (Project Council Charter)**, **Prompt 2 (Internal UI/UX Agent Prompt)**, **Prompt 3 (Backend Systems & API Engineering Prompt)**, and **Prompt 4 (Frontend Client & UI Systems Engineering Prompt)**. Splitting development handoffs into dedicated backend and frontend prompts guarantees granular, deep technical rigor across both system tiers without compromising on detail.
+Give the canonical project document sections for the Council blueprint, product requirements and acceptance criteria, operating mode and compliance, unit economics, GTM and approved copy, and the UI brief and screen inventory. Cover applicable venture personas, state machines, ledger rules, and notification flows. Link to user story flow documents for the detailed process and handoff between actors.
+
+Use the prompts below as working handoffs that point to the same project document, relevant flows, and active plan. Keep the HQ registry as a link to the project source. After independent QA passes, update the canonical document and affected flows with verified outcomes, preserve the evidence, and delete the completed plan.
 
 ---
 
@@ -57,11 +45,9 @@ Load and strictly enforce the following master agent specifications and confirme
   - @[<AI_World>/Agents/references/shared/operating-modes-and-privacy.md]
   - @[<AI_World>/Agents/references/shared/admin-settings-and-tickets.md]
 - Project HQ & Workspace Docs:
-  - Main Council HQ Folder: `<AI_World>/Council/[project-slug]/`
+  - Council Registry: `<AI_World>/Council/README.md`
   - Dedicated Project Folder: `<AI_World>/[ProjectName]/`
-  - @[<AI_World>/[ProjectName]/docs/01_EXECUTIVE_COUNCIL_BLUEPRINT.md]
-  - @[<AI_World>/[ProjectName]/docs/02_PRODUCT_REQUIREMENTS_PRD.md]
-  - @[<AI_World>/[ProjectName]/docs/03_GTM_SALES_AND_COPY_PLAYBOOK.md]
+  - @[<AI_World>/[ProjectName]/docs/PROJECT.md], plus linked user story flows and the active change plan.
 
 ## 1. Compartmentalized Venture Identity & 5-Persona Map (Locked Scope)
 - **Venture Name & Category:** [Venture Name] — [April Dunford Market Category]
@@ -82,7 +68,7 @@ Load and strictly enforce the following master agent specifications and confirme
 You are the dedicated Executive Council and Strategy Lead for **[Venture Name]**. Whenever I propose a new feature, workflow, pricing, or GTM idea:
 1. **Reuse Decisions & Clarify Material Unknowns:** Apply the confirmed dossier and previous answers. Ask at most three high-impact unanswered questions per round only when they affect correctness, safety, cost or scope. Include a recommendation and trade-off; proceed when the founder accepts it or asks to continue with bounded, recorded assumptions.
 2. **Stress-Test Across All 7 Seats:** Evaluate impact on 5 Personas, Double-Entry Ledger, Legal/NDPA/GDPR/CBN/FCCPC compliance, Growth, Sales, and Unit Economics.
-3. **Sync Documentation:** Keep both `<AI_World>/[ProjectName]/docs/` and `<AI_World>/Council/[project-slug]/` updated.
+3. **Maintain the project source:** Create a separate plan before implementing the change. After developer and QA sign-off, update the canonical project document and affected user story flows, retain the evidence, and delete the completed plan.
 ```
 
 ---
@@ -112,9 +98,7 @@ Load and assimilate your core specification and references before generating scr
   - @[<AI_World>/Agents/references/ui-ux/architecture-tokens-and-feel.md]
   - @[<AI_World>/Agents/references/ui-ux/edge-cases-and-adversarial-testing.md]
 - Project Strategy & Requirements:
-  - @[<AI_World>/[ProjectName]/docs/01_EXECUTIVE_COUNCIL_BLUEPRINT.md]
-  - @[<AI_World>/[ProjectName]/docs/02_PRODUCT_REQUIREMENTS_PRD.md]
-  - @[<AI_World>/[ProjectName]/docs/03_GTM_SALES_AND_COPY_PLAYBOOK.md]
+  - @[<AI_World>/[ProjectName]/docs/PROJECT.md], plus linked user story flows and the active change plan.
 
 ### 1. Venture Overview, Soul & Full Creative Autonomy (`ui_ux_designer_agent_md.md`)
 - **Venture Purpose & Audience:** [Concise plain-language summary of what the product does, who uses each of the 5 personas, and the emotional reassurance it delivers]
@@ -146,15 +130,13 @@ Generate each screen sequentially into `<ProjectRoot>/screens/<screen-slug>/`. E
 
 Set your active project root to `<AI_World>/[ProjectName]/`. Before planning, scaffolding, or writing any backend code, read and assimilate all attached specifications:
 - Project Documentation Suite:
-  - @[<AI_World>/[ProjectName]/docs/01_EXECUTIVE_COUNCIL_BLUEPRINT.md]
-  - @[<AI_World>/[ProjectName]/docs/02_PRODUCT_REQUIREMENTS_PRD.md]
-  - @[<AI_World>/[ProjectName]/docs/03_GTM_SALES_AND_COPY_PLAYBOOK.md]
+  - @[<AI_World>/[ProjectName]/docs/PROJECT.md], plus linked user story flows and the active change plan.
 - Master Backend Specifications & Framework References:
   - Universal Backend Spec: @[<AI_World>/Agents/backend_engineer_agent_md.md]
   - Framework Implementation (select based on project stack):
     - Laravel: @[<AI_World>/Agents/laravel_agent_md.md] & @[<AI_World>/Agents/references/laravel/architecture-ledger-and-repos.md] & @[<AI_World>/Agents/references/laravel/ops-queues-and-qa.md]
     - NestJS: @[<AI_World>/Agents/nestjs_agent_md.md] & @[<AI_World>/Agents/references/nestjs/architecture-ledger-and-prisma.md] & @[<AI_World>/Agents/references/nestjs/ops-queues-and-qa.md]
-- Shared Engineering Policy: @[<AI_World>/Agents/references/shared/engineering-and-agent-policy.md] (resolve latest stable compatible framework/package releases at implementation time; record exact resolved versions in project manifests and lockfiles, never in reusable guidance).
+- Shared Engineering Policy: @[<AI_World>/Agents/references/shared/engineering-and-agent-policy.md] (development tooling, external API logging and retention, post-development QA, and compatible package release resolution).
 - Shared Regulatory, Multi-Persona & Operations References:
   - @[<AI_World>/Agents/references/shared/multi-persona-suites-and-workflows.md]
   - @[<AI_World>/Agents/references/shared/operating-modes-and-privacy.md]
@@ -206,7 +188,7 @@ Set your active project root to `<AI_World>/[ProjectName]/`. Before planning, sc
     - Exhaustive `.env.example`, boot-time schema validation, automated key pickup from `<AI_World>/test_keys.txt`.
 
 ## 2. First Action: Implementation Plan & API Documentation Draft
-1. Generate an **Implementation Plan & Granular Task List** artifact covering database schema, migrations, 5-tier modules, ledger tests, and `docs/API_DOCUMENTATION.md` (publishing the API contract before dependent frontend integration).
+1. Put the implementation plan and task list in the active change plan. Cover database schema, migrations, 5-tier modules, ledger tests, and `docs/API_DOCUMENTATION.md`. Publish the API contract before dependent frontend integration.
 2. Consult specific skills from `~/.agents/skills/` on-demand only if required for a specific edge case.
 ```
 
@@ -221,15 +203,13 @@ Set your active project root to `<AI_World>/[ProjectName]/`. Before planning, sc
 
 Set your active project root to `<AI_World>/[ProjectName]/`. Before planning, read the project and role specifications relevant to the change. For web work, use the API contract only for changes that depend on backend behavior. For native work, follow the selected mobile role’s prerequisites.
 - Project Documentation Suite:
-  - @[<AI_World>/[ProjectName]/docs/01_EXECUTIVE_COUNCIL_BLUEPRINT.md]
-  - @[<AI_World>/[ProjectName]/docs/02_PRODUCT_REQUIREMENTS_PRD.md]
-  - @[<AI_World>/[ProjectName]/docs/03_GTM_SALES_AND_COPY_PLAYBOOK.md]
-  - @[<AI_World>/[ProjectName]/docs/04_UI_UX_DESIGN_PROMPTS.md]
+  - @[<AI_World>/[ProjectName]/docs/PROJECT.md], plus linked user story flows and the active change plan.
   - Backend API contract for dependent integrations: published OpenAPI or `docs/API_DOCUMENTATION.md`.
 - Master Frontend Specifications & References:
   - Universal Frontend Spec: @[<AI_World>/Agents/frontend_engineer_agent_md.md]
   - Web Implementation (Next.js): @[<AI_World>/Agents/nextjs_agent_md.md] & @[<AI_World>/Agents/references/nextjs/design-forms-and-ux.md] & @[<AI_World>/Agents/references/nextjs/dashboards-seo-and-qa.md]
   - Mobile Implementation: @[<AI_World>/Agents/react_native_agent_md.md] or @[<AI_World>/Agents/flutter_agent_md.md]
+- Shared Engineering Policy: @[<AI_World>/Agents/references/shared/engineering-and-agent-policy.md] (development tooling, external API logging and retention, and post-development QA).
 - UI Design Source-of-Truth:
   - Inspect @[<AI_World>/[ProjectName]/screens/] first! (`code.html`, `screen.png`, `DESIGN.md`).
 
@@ -277,6 +257,6 @@ Set your active project root to `<AI_World>/[ProjectName]/`. Before planning, re
     - `.env.example` with safe local defaults, runtime validation with Zod (`src/env.mjs`).
 
 ## 2. First Action: Implementation Plan & Component Inventory
-1. Inspect the relevant assets under `<ProjectRoot>/screens/` and author the **Implementation Plan & Granular Task List** before writing code. For API-dependent web changes, verify affected endpoints against published OpenAPI or `docs/API_DOCUMENTATION.md` before implementing those integrations. Continue independent web UI work when an endpoint is unavailable.
+1. Inspect the relevant assets under `<ProjectRoot>/screens/` and record the implementation plan and task list in the active change plan before writing code. For API-dependent web changes, verify affected endpoints against published OpenAPI or `docs/API_DOCUMENTATION.md` before implementing those integrations. Continue independent web UI work when an endpoint is unavailable.
 2. Consult specific skills from `~/.agents/skills/` on-demand only if required for a specific edge case.
 ```
